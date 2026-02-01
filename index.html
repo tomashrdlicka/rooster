@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooster - Your Startup Idea Sucks</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+
+    .logo {
+      font-size: 80px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 20px rgba(255, 80, 50, 0.5));
+    }
+
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, #ff5032, #ff8c00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: #888;
+      font-size: 1.1rem;
+      max-width: 500px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 640px;
+      padding: 20px;
+    }
+
+    .input-area {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      background: #161616;
+      border: 2px solid #2a2a2a;
+      border-radius: 12px;
+      color: #e0e0e0;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 16px;
+      resize: vertical;
+      transition: border-color 0.3s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #ff5032;
+    }
+
+    textarea::placeholder { color: #555; }
+
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      background: linear-gradient(135deg, #ff5032, #cc2200);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(255, 80, 50, 0.4);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .roast-card {
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .roast-card h3 {
+      color: #ff5032;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .roast-card p {
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    .score {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .score-terrible { background: #3b0a0a; color: #ff4040; }
+    .score-bad { background: #3b1f0a; color: #ff8c00; }
+    .score-meh { background: #3b3b0a; color: #cccc00; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .examples {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .examples span {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #999;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .examples span:hover { border-color: #ff5032; color: #ccc; }
+
+    footer {
+      margin-top: auto;
+      padding: 30px;
+      color: #444;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">&#x1F414;</div>
+    <h1>Rooster</h1>
+    <p class="tagline">Pitch your startup idea and we'll tell you why it's terrible. No sugarcoating. No mercy.</p>
+  </header>
+
+  <main>
+    <div class="input-area">
+      <textarea id="idea" placeholder="Describe your billion-dollar startup idea here...&#10;&#10;e.g. &quot;Uber for dogs&quot; or &quot;A blockchain-powered to-do list&quot;"></textarea>
+      <div class="examples">
+        <span onclick="fillExample(this)">Uber for dogs</span>
+        <span onclick="fillExample(this)">AI-powered toaster</span>
+        <span onclick="fillExample(this)">Blockchain to-do list</span>
+        <span onclick="fillExample(this)">Social media for plants</span>
+      </div>
+      <button id="roastBtn" onclick="roastIdea()">Grill My Idea</button>
+    </div>
+    <div id="results"></div>
+  </main>
+
+  <footer>Rooster &mdash; Saving VCs from bad investments since 2026</footer>
+
+  <script>
+    function fillExample(el) {
+      document.getElementById('idea').value = el.textContent;
+    }
+
+    const roasts = {
+      generic: [
+        "So basically, you want to take something that already exists, slap a new coat of paint on it, and call it 'disruption.' Groundbreaking.",
+        "Investors love burning money, but even they have standards. This isn't one of those times they'd loosen them.",
+        "I've seen better ideas scribbled on napkins at 2 AM. Actually, those napkin ideas usually have more market research behind them.",
+        "This is the startup equivalent of reinventing the wheel, but making it square and calling it 'innovative geometry.'",
+        "Congratulations, you've found a problem nobody has and created a solution nobody wants."
+      ],
+      uber_for: [
+        "Ah yes, the classic 'Uber for X' pitch. You know what the world needs? Another marketplace with razor-thin margins, a brutal chicken-and-egg problem, and absolutely no moat. Genius.",
+        "Every failed founder's last words: 'It's like Uber, but for...' You're not Uber. You don't have Uber's billions to burn through before maybe turning a profit in year 14.",
+        "'Uber for X' stopped being clever in 2015. You're not just late to the party, the party's been over, the venue's been demolished, and there's a parking lot there now."
+      ],
+      blockchain: [
+        "You had me at 'blockchain.' And by 'had me,' I mean 'lost me completely.' Adding blockchain to something that works fine without it is like adding a jet engine to a bicycle.",
+        "Decentralized. Trustless. Useless. The holy trinity of your startup. The only thing you're disrupting is your own bank account.",
+        "I love how you took a perfectly functional concept and made it slower, more expensive, and harder to use by adding blockchain. That's anti-innovation. You've invented going backwards."
+      ],
+      ai: [
+        "So you're building an AI wrapper around an existing API and calling it a startup? Bold. That's like putting a bumper sticker on a rental car and calling it a custom vehicle.",
+        "Your 'proprietary AI' is just ChatGPT with a system prompt, isn't it? Don't worry, you and 47,000 other 'AI startups' launched this week have the exact same secret sauce.",
+        "AI-powered. Two words that mean absolutely nothing anymore. You could say 'AI-powered shoelaces' and someone would try to fund it. Actually, don't give them ideas."
+      ],
+      social: [
+        "Another social network! Because what the world definitely needs is one more place for people to doomscroll and compare themselves to strangers. Facebook, Instagram, TikTok, Twitter, and Threads are all clearly not enough.",
+        "Your social network for [niche] will follow the same lifecycle as every niche social network: launch, get 200 users, realize those users don't want to socialize about that specific thing, pivot, die.",
+        "The social media graveyard is vast and full of founders who said 'but ours is different because of the COMMUNITY.' Spoiler: it wasn't different."
+      ]
+    };
+
+    function classifyIdea(text) {
+      const lower = text.toLowerCase();
+      if (/uber for|lyft for|airbnb for|tinder for|\bfor\b.*\bon demand\b/.test(lower)) return 'uber_for';
+      if (/blockchain|crypto|web3|decentralized|nft|token/.test(lower)) return 'blockchain';
+      if (/\bai\b|artificial intelligence|machine learning|gpt|neural|deep learning/.test(lower)) return 'ai';
+      if (/social media|social network|community platform|connect people/.test(lower)) return 'social';
+      return 'generic';
+    }
+
+    function generateDetails(text, category) {
+      const problems = [
+        "Your TAM (Total Addressable Market) is roughly you and your college roommate.",
+        "Customer acquisition cost will exceed the lifetime value of every customer by approximately 10x.",
+        "You'll need to raise $50M just to discover that nobody wants this.",
+        "Your competitive moat is nonexistent. A teenager could clone this in a weekend hackathon.",
+        "This solves a problem that people have already solved by simply... not caring.",
+        "The unit economics on this are so bad they'd make a WeWork accountant blush.",
+        "Your target demographic is 'everyone,' which in startup terms means 'no one.'",
+        "Monetization strategy: Step 1: Get users. Step 2: ???. Step 3: IPO. Classic."
+      ];
+
+      const verdicts = [
+        "Save your money. Buy a boat instead. At least a boat is honest about being a money pit.",
+        "This idea has a half-life shorter than a fruit fly's attention span.",
+        "File this one right between 'Juicero' and 'Quibi' in the Hall of Bad Ideas.",
+        "The only way this works is if you have a time machine and zero competition, and even then, maybe not.",
+        "I'd say 'back to the drawing board,' but honestly, maybe try a completely different board."
+      ];
+
+      return {
+        problem: problems[Math.floor(Math.random() * problems.length)],
+        verdict: verdicts[Math.floor(Math.random() * verdicts.length)]
+      };
+    }
+
+    function getScore() {
+      const score = Math.random() * 3 + 0.5;
+      const rounded = Math.round(score * 10) / 10;
+      let cls = 'score-terrible';
+      if (rounded > 2) cls = 'score-bad';
+      if (rounded > 3) cls = 'score-meh';
+      return { value: rounded, cls };
+    }
+
+    function roastIdea() {
+      const text = document.getElementById('idea').value.trim();
+      if (!text) return;
+
+      const btn = document.getElementById('roastBtn');
+      btn.disabled = true;
+      btn.textContent = 'Grilling...';
+
+      setTimeout(() => {
+        const category = classifyIdea(text);
+        const pool = roasts[category];
+        const roast = pool[Math.floor(Math.random() * pool.length)];
+        const details = generateDetails(text, category);
+        const score = getScore();
+
+        const card = document.createElement('div');
+        card.className = 'roast-card';
+        card.innerHTML = `
+          <h3>Re: "${text.length > 60 ? text.slice(0, 60) + '...' : text}"</h3>
+          <p>${roast}</p>
+          <p style="margin-top:12px"><strong>Fatal Flaw:</strong> ${details.problem}</p>
+          <p style="margin-top:8px"><strong>Verdict:</strong> ${details.verdict}</p>
+          <span class="score ${score.cls}">${score.value}/10 Viability</span>
+        `;
+
+        const results = document.getElementById('results');
+        results.insertBefore(card, results.firstChild);
+
+        btn.disabled = false;
+        btn.textContent = 'Grill My Idea';
+      }, 1200);
+    }
+
+    document.getElementById('idea').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.metaKey) roastIdea();
+    });
+  </script>
+</body>
+</html>
